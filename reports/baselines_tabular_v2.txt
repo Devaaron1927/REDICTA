@@ -1,0 +1,36 @@
+labeled households: 10618, villages: 49, prevalence: 0.173
+split: village-level 5-fold, seeds [13, 17, 23, 29, 31]; gradient boosting = xgboost
+(random-ranking reference: AUROC 0.500, AUPRC 0.173)
+
+features           model      proxy                     AUROC          AUPRC  per-village AUROC
+A covariates       logreg     without proxy    0.605?0.008  0.232?0.006  0.596?0.002
+A covariates       logreg     with proxy       0.605?0.008  0.232?0.006  0.596?0.002
+A covariates       xgboost    without proxy    0.605?0.007  0.236?0.006  0.592?0.002
+A covariates       xgboost    with proxy       0.605?0.007  0.236?0.006  0.592?0.002
+B + individual aggregates logreg     without proxy    0.603?0.008  0.230?0.005  0.592?0.002
+B + individual aggregates logreg     with proxy       0.601?0.007  0.229?0.005  0.590?0.003
+B + individual aggregates xgboost    without proxy    0.603?0.005  0.232?0.005  0.589?0.002
+B + individual aggregates xgboost    with proxy       0.602?0.007  0.232?0.006  0.589?0.003
+C + degree         logreg     without proxy    0.619?0.006  0.239?0.005  0.612?0.002
+C + degree         logreg     with proxy       0.618?0.005  0.239?0.004  0.609?0.001
+C + degree         xgboost    without proxy    0.628?0.006  0.245?0.004  0.611?0.003
+C + degree         xgboost    with proxy       0.628?0.005  0.244?0.003  0.610?0.002
+D + neighbor means logreg     without proxy    0.604?0.005  0.231?0.004  0.601?0.004
+D + neighbor means logreg     with proxy       0.600?0.005  0.228?0.003  0.596?0.003
+D + neighbor means xgboost    without proxy    0.628?0.004  0.257?0.004  0.621?0.005
+D + neighbor means xgboost    with proxy       0.628?0.004  0.256?0.004  0.622?0.004
+
+bootstrap AUROC difference (consecutive ladder steps, 1000 village resamples, 95% CI):
+model      proxy                        step    mean diff               95% CI
+logreg     without proxy    A covariat->B + indivi      -0.0023  -0.0039,  -0.0007
+logreg     without proxy    B + indivi->C + degree       0.0169   0.0079,   0.0265
+logreg     without proxy    C + degree->D + neighb      -0.0129  -0.0232,  -0.0018
+logreg     with proxy       A covariat->B + indivi      -0.0036  -0.0058,  -0.0016
+logreg     with proxy       B + indivi->C + degree       0.0169   0.0080,   0.0266
+logreg     with proxy       C + degree->D + neighb      -0.0152  -0.0254,  -0.0044
+xgboost    without proxy    A covariat->B + indivi      -0.0027  -0.0067,   0.0015
+xgboost    without proxy    B + indivi->C + degree       0.0272   0.0153,   0.0391
+xgboost    without proxy    C + degree->D + neighb       0.0017  -0.0107,   0.0155
+xgboost    with proxy       A covariat->B + indivi      -0.0025  -0.0062,   0.0015
+xgboost    with proxy       B + indivi->C + degree       0.0261   0.0140,   0.0384
+xgboost    with proxy       C + degree->D + neighb       0.0038  -0.0085,   0.0167
