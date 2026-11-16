@@ -1,0 +1,13 @@
+labeled households: 10618, villages: 49, prevalence: 0.173
+split: village-level 5-fold, seeds [13, 17, 23, 29, 31]; gradient boosting = xgboost
+(random-ranking reference: AUROC 0.500, AUPRC 0.173)
+
+features           model              AUROC          AUPRC  per-village AUROC
+A covariates       logreg    0.605±0.008  0.232±0.006  0.596±0.002
+A covariates       xgboost   0.605±0.007  0.236±0.006  0.592±0.002
+B + degree         logreg    0.622±0.006  0.242±0.005  0.615±0.002
+B + degree         xgboost   0.629±0.006  0.247±0.004  0.613±0.003
+C + leader-graph   logreg    0.620±0.006  0.243±0.005  0.613±0.002
+C + leader-graph   xgboost   0.627±0.005  0.247±0.003  0.612±0.003
+D graph only       logreg    0.558±0.004  0.202±0.002  0.563±0.000
+D graph only       xgboost   0.557±0.005  0.202±0.003  0.547±0.004

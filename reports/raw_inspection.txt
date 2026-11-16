@@ -1,0 +1,56 @@
+
+=== household_characteristics.dta  (t=0.4s) ===
+shape: (14904, 19)
+columns: ['village', 'adjmatrix_key', 'HHnum_in_village', 'hhid', 'hohreligion', 'castesubcaste', 'rooftype1', 'rooftype2', 'rooftype3', 'rooftype4', 'rooftype5', 'rooftypeoth', 'room_no', 'bed_no', 'electricity', 'latrine', 'ownrent', 'hhSurveyed', 'leader']
+   village  adjmatrix_key  HHnum_in_village  hhid  hohreligion castesubcaste  rooftype1  rooftype2  rooftype3  rooftype4  rooftype5 rooftypeoth  room_no  bed_no
+0        1              1                 1  1001            1                        0          1          0          0          0                    3       4
+1        1              2                 2  1002            1                        0          1          0          0          0                    1       1
+2        1              3                 3  1003            1                        0          0          0          0          1                    3       4
+
+village column = 'village': 75 villages, households per village min/median/max = 77/190/356
+
+top missing fractions:
+ownrent             0.000403
+electricity         0.000201
+latrine             0.000201
+HHnum_in_village    0.000000
+adjmatrix_key       0.000000
+village             0.000000
+hhid                0.000000
+rooftype2           0.000000
+hohreligion         0.000000
+castesubcaste       0.000000
+rooftype1           0.000000
+rooftype5           0.000000
+
+=== individual_characteristics.dta (columns only)  (t=0.4s) ===
+shape: (16984, 48)
+columns: ['village', 'adjmatrix_key', 'pid', 'hhid', 'resp_id', 'resp_gend', 'resp_status', 'age', 'religion', 'caste', 'subcaste', 'mothertongue', 'speakother', 'kannada', 'tamil', 'telugu', 'hindi', 'urdu', 'english', 'otherlang', 'educ', 'villagenative', 'native_name', 'native_type', 'native_taluk', 'native_district', 'res_time_yrs', 'res_time_mths', 'movereason', 'movecontact', 'movecontact_res', 'movecontact_hhid', 'movecontact_pid', 'movecontact_name', 'workflag', 'work_freq', 'work_freq_type', 'occupation', 'privategovt', 'work_outside', 'work_outside_freq', 'shgparticipate', 'shg_no', 'savings', 'savings_no', 'electioncard', 'rationcard', 'rationcard_colour']
+
+=== village 1: key, labels, covariates, leader  (t=0.5s) ===
+key_HH_vilno_1.csv: 182 lines; first lines: ['1', '2', '3', '4']
+MF1.csv: 182 lines; first lines: ['0', '0', '0', '0']
+hhcovariates1.csv: 182 lines; first lines: ['3\t4\t3\t3\t.75\t1', '1\t1\t2\t3\t.1666667\t.1666667', '3\t4\t1\t3\t.75\t1', '2\t6\t1\t1\t.5\t1.5']
+HHhasALeader1.csv: 182 lines; first lines: ['1\t0', '2\t1', '3\t1', '4\t0']
+inGiant1.csv: 182 lines; first lines: ['1', '1', '1', '1']
+
+=== village 1: HH adjacency matrices  (t=0.5s) ===
+borrowmoney                shape=(182, 182) density=0.0142 symmetric=True diag_nonzero=0 binary=True edges=472
+giveadvice                 shape=(182, 182) density=0.0084 symmetric=True diag_nonzero=0 binary=True edges=278
+helpdecision               shape=(182, 182) density=0.0104 symmetric=True diag_nonzero=0 binary=True edges=346
+keroricecome               shape=(182, 182) density=0.0131 symmetric=True diag_nonzero=0 binary=True edges=434
+keroricego                 shape=(182, 182) density=0.0131 symmetric=True diag_nonzero=0 binary=True edges=434
+lendmoney                  shape=(182, 182) density=0.0126 symmetric=True diag_nonzero=0 binary=True edges=416
+medic                      shape=(182, 182) density=0.0084 symmetric=True diag_nonzero=0 binary=True edges=278
+nonrel                     shape=(182, 182) density=0.0215 symmetric=True diag_nonzero=0 binary=True edges=712
+rel                        shape=(182, 182) density=0.0149 symmetric=True diag_nonzero=0 binary=True edges=492
+templecompany              shape=(182, 182) density=0.0013 symmetric=True diag_nonzero=0 binary=True edges=44
+visitcome                  shape=(182, 182) density=0.0165 symmetric=True diag_nonzero=0 binary=True edges=546
+visitgo                    shape=(182, 182) density=0.0178 symmetric=True diag_nonzero=0 binary=True edges=590
+allVillageRelationships    shape=(182, 182) density=0.0524 symmetric=True diag_nonzero=0 binary=True edges=1736
+andRelationships           shape=(183, 183) density=0.0000 symmetric=True diag_nonzero=0 binary=True edges=0
+
+=== coverage  (t=0.6s) ===
+villages with MF*.csv labels: 49 -> [1, 2, 3, 4, 6, 9, 10, 12, 15, 19, 20, 21, 23, 24, 25, 28, 29, 31, 32, 33, 36, 37, 39, 41, 42, 43, 45, 46, 47, 48, 50, 51, 52, 55, 57, 59, 60, 62, 64, 65, 66, 67, 68, 70, 71, 72, 73, 75, 77]
+villages with HH adjacency (borrowmoney): 75
+villages with hhcovariates*.csv: 49

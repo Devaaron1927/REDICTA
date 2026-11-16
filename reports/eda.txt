@@ -1,0 +1,59 @@
+villages: 75 total, 49 labeled
+households: 14904 total, 10618 labeled
+feature dim: 35
+
+== edges per relation (undirected, all villages) ==
+borrowmoney     25514
+giveadvice      15613
+helpdecision    17228
+keroricecome    23743
+keroricego      23993
+lendmoney       23558
+medic           22310
+nonrel          30939
+rel             16037
+templecompany   2700
+visitcome       32652
+visitgo         33629
+
+== take-up ==
+overall rate: 0.173  (n=10618)
+leader households: 1281  take-up leaders=0.224  non-leaders=0.167
+
+== label homophily per relation (labeled villages) ==
+relation          edges  same-label  P(nbr=1|me=1)  P(nbr=1|me=0)
+borrowmoney       18032       0.747          0.308          0.155
+giveadvice        11111       0.745          0.333          0.158
+helpdecision      12206       0.755          0.312          0.149
+keroricecome      16836       0.749          0.334          0.155
+keroricego        16998       0.752          0.333          0.153
+lendmoney         16725       0.742          0.323          0.159
+medic             15663       0.747          0.323          0.156
+nonrel            22432       0.739          0.300          0.160
+rel               11753       0.748          0.333          0.155
+templecompany      1810       0.756          0.383          0.152
+visitcome         23515       0.745          0.320          0.157
+visitgo           24219       0.745          0.317          0.157
+
+== relation overlap (Jaccard) ==
+               borrow givead helpde kerori kerori lendmo  medic nonrel    rel temple visitc visitg
+borrowmoney      1.00   0.36   0.40   0.39   0.43   0.57   0.47   0.32   0.18   0.07   0.40   0.42
+giveadvice       0.36   1.00   0.39   0.31   0.31   0.38   0.33   0.23   0.16   0.10   0.29   0.29
+helpdecision     0.40   0.39   1.00   0.29   0.31   0.33   0.36   0.21   0.20   0.09   0.28   0.29
+keroricecome     0.39   0.31   0.29   1.00   0.70   0.43   0.43   0.27   0.23   0.08   0.44   0.42
+keroricego       0.43   0.31   0.31   0.70   1.00   0.40   0.45   0.27   0.24   0.08   0.44   0.45
+lendmoney        0.57   0.38   0.33   0.43   0.40   1.00   0.42   0.31   0.17   0.08   0.41   0.40
+medic            0.47   0.33   0.36   0.43   0.45   0.42   1.00   0.27   0.26   0.08   0.40   0.41
+nonrel           0.32   0.23   0.21   0.27   0.27   0.31   0.27   1.00   0.04   0.04   0.37   0.39
+rel              0.18   0.16   0.20   0.23   0.24   0.17   0.26   0.04   1.00   0.05   0.19   0.18
+templecompany    0.07   0.10   0.09   0.08   0.08   0.08   0.08   0.04   0.05   1.00   0.06   0.06
+visitcome        0.40   0.29   0.28   0.44   0.44   0.41   0.40   0.37   0.19   0.06   1.00   0.71
+visitgo          0.42   0.29   0.29   0.42   0.45   0.40   0.41   0.39   0.18   0.06   0.71   1.00
+
+== degree vs take-up ==
+degree [  0.0, 12.0]  n= 2767  take-up=0.134
+degree [ 12.0, 31.0]  n= 2780  take-up=0.175
+degree [ 31.0, 55.0]  n= 2764  take-up=0.187
+degree [ 55.0,326.0]  n= 2690  take-up=0.193
+
+per-village take-up: min=0.070 median=0.172 max=0.450
